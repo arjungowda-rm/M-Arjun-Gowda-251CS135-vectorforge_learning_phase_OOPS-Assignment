@@ -1,9 +1,31 @@
 //here i define the logger class
 
-#include "include\logging\Logger.hpp"
+#include "../../include/logging/Logger.hpp"
 #include<stdexcept>
+#include <fstream>
+#include <sstream>
+
+//helper to find the last sequence number from the log file
+std::uint64_t findLastSequenceNumber(const String& filename){   
+    std::ifstream file(filename);
+    if (!file.is_open()) {
+        throw std::runtime_error("Failed to open log file");
+    }
+    std::uint64_t lastSequenceNumber = 0;
+    std::string line;
+    while (std::getline(file, line)) {
+        std::istringstream iss(line);
+        std::uint64_t seqNum;
+        if (iss >> seqNum) {
+            lastSequenceNumber = seqNum;
+        }
+    }
+    file.close();
+    return lastSequenceNumber;
+}
+
 //constructor
-logger::logger(const String& filename):sequenceNumber(0){
+logger::logger(const String& filename):sequenceNumber(findLastSequenceNumber(filename)){
     logfile.open(filename,std::ios::app);
 if (!logfile.is_open())throw std::runtime_error("Failed to open log file");
 }

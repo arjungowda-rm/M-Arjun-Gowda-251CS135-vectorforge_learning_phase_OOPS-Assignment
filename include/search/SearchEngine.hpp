@@ -1,9 +1,9 @@
 //declaring the search engine
 #pragma once
-#include "include\common\types.hpp"
-#include "include\stotrage\VectorStore.hpp"
-#include "include\distance\IDistanceMetric.hpp"
-#include "include\search\SearchResult.hpp"
+#include "../common/types.hpp"
+#include "../stotrage/VectorStore.hpp"
+#include "../distance/IDistanceMetric.hpp"
+#include "../search/SearchResult.hpp"
 #include<vector>
 class SearchEngine{
     public:

@@ -1,9 +1,12 @@
 //definiing the search algorithm 
 
-#include "include/search/SearchEngine.hpp"
+#include "../../include/search/SearchEngine.hpp"
 #include<algorithm>
 #include<stdexcept>
 std::vector<SearchResult> SearchEngine::topk(const Vector& query,size_t k,const VectorStore& store,const IDistanceMetric& metric)const{
+    if(store.size()==0){
+        return {};
+    }
     if (query.size()!=store.getdimension()){
         throw std::invalid_argument("Query dimension mismatch");
     }
