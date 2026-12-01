@@ -10,9 +10,11 @@
 <h3>CLI COMMANDS</h3><br>
 =>to insert use "INSERT VID VAL1 VAL2 VAL3 ...."<br>
 =>to delete use "DELETE VID"<br>
-=>to search use "SEARCH 'metricname' k VAL1 VAL2 VAL3...."<br>
+=>to search use "SEARCH k VAL1 VAL2 VAL3...."<br>
+=>to set metric "SET_METRIC 'metricname'"<br>
 # metricnames:<br>
 'l2' l2 distance<br>
 'cosine' cosine<br>
 'dot' dotproductdistance<br>
+=>to recover from log run "RECOVER"
 =>to exit use "EXIT"<br>
