@@ -13,11 +13,11 @@ logger::~logger(){
 }
 //the insert funcytion
 void logger::loginsert(const String& id,const Vector& vec){
-    logfile<<++sequenceNumber<<" ISERT "<<id;
+    logfile<<++sequenceNumber<<" INSERT "<<id;
     for (float val:vec){
         logfile<<" "<<val;
     }
-    logfile<<std::endl;
+    logfile<<'\n';
     logfile.flush();
 }
 //the delete funclion

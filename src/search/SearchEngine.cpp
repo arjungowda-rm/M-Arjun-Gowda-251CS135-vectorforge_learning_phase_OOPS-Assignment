@@ -7,6 +7,10 @@ std::vector<SearchResult> SearchEngine::topk(const Vector& query,size_t k,const 
     if (query.size()!=store.getdimension()){
         throw std::invalid_argument("Query dimension mismatch");
     }
+    if(k == 0)
+    {
+        return {};
+    }
     std::vector<SearchResult> results;
     for (const auto& pair : store.getAll()){
         double score = metric.compute(pair.second, query);

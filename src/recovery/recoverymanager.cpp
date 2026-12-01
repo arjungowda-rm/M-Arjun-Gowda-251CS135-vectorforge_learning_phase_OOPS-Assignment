@@ -26,5 +26,8 @@ void recoverymanager::recover(const String& filename,VectorStore& store)const{
         else if (opp=="DELETE"){
             store.erase(id);
         }
+        else{
+            throw std::runtime_error("Unknown operation in log file");
+        }
     }
 }

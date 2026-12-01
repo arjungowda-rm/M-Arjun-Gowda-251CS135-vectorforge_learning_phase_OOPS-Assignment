@@ -6,5 +6,4 @@
 class recoverymanager{
     public:
     void recover(const String& filename,VectorStore& store)const;
-}
-;
+};

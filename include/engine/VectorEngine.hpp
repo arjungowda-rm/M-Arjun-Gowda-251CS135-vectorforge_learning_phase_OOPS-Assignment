@@ -18,15 +18,13 @@ class vectorengine{
     private:
     VectorStore store;
     SearchEngine searchengine;
-    logger logger;
-    recoverymanager recoverymanager;
-    std::unique_ptr<IDistanceMetric> metric;
+    logger Logger;
+    recoverymanager Recoverymanager;
     String logfilename;
     public:
-    vectorengine(std::size_t dimension,const String& metricname,const String filename);
+    vectorengine(std::size_t dimension,const String& filename);
     void insert(const String& id,const Vector& vec);
     void erase(const String& id);
-    std::vector<SearchResult>search(const Vector& query,std::size_t k)const;
+    std::vector<SearchResult>search(const Vector& query,std::size_t k,const String& matricname)const;
     void recover();
-    void setmetric(const String& metricname);
 };

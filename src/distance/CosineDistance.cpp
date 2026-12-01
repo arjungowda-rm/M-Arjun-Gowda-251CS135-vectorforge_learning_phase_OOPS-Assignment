@@ -1,6 +1,6 @@
 //defining the compute for cosine distance 
-#include "include\distance\CosineDistance.hpp"
-#include<math.h>
+#include "../../include/distance/CosineDistance.hpp"
+#include<cmath>
 #include<stdexcept>
 double CosineDistance::compute(const Vector& a,const Vector& b)const{
     if (a.size()==0 || b.size()==0)throw std::invalid_argument("empty vectors!!");
@@ -13,7 +13,7 @@ double magniB=0;
 for (size_t i=0;i<a.size();i++){
     dot+=a[i]*b[i];
     magniA+=a[i]*a[i];
-    magniB=b[i]*b[i];
+    magniB+=b[i]*b[i];
 }
 magniA=std::sqrt(magniA);
 magniB=std::sqrt(magniB);

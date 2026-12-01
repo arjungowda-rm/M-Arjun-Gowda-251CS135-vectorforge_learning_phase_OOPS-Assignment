@@ -4,7 +4,7 @@
 #include "../../include/distance/L2Distance.hpp"
 #include "../../include/distance/CosineDistance.hpp"
 #include "../../include/distance/DotProductDistance.hpp"
-
+#include<memory>
 #include <stdexcept>
 std::unique_ptr<IDistanceMetric> distance::create(const std::string& name){
     if(name=="l2")
