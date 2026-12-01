@@ -16,5 +16,5 @@
 'l2' l2 distance<br>
 'cosine' cosine<br>
 'dot' dotproductdistance<br>
-=>to recover from log run "RECOVER"
-=>to exit use "EXIT"<br>
+=>to recover from log run "RECOVER"<br>
+=>to exit use "QUIT"<br>
