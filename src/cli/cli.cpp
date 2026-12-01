@@ -8,7 +8,7 @@
 
 //constructor
 
-cli::cli(vectorengine& engine):engine(engine){}
+cli::cli(vectorengine& engine):engine(engine),metricname("l2"){}
 
 //the main run function
 
@@ -42,12 +42,17 @@ void cli::run(){
             engine.erase(id);
         }
 
+        //setting metric
+
+        else if (command=="SET_METRIC"){
+            iss>>metricname;
+        }
+
         //search
 
         else if (command == "SEARCH"){
-            std::string metricname;
             std::size_t k;
-            iss>>metricname>>k;
+            iss>>k;
             Vector query;
             float val;
             while (iss>>val)query.push_back(val);
@@ -66,7 +71,7 @@ void cli::run(){
 
         //exit
 
-        else if(command=="EXIT"){
+        else if(command=="QUIT"){
             break;
         }
 

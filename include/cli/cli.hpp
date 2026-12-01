@@ -5,6 +5,7 @@
 class cli{
     private:
     vectorengine& engine;
+    String metricname;
     public:
     cli(vectorengine& engine);
     void run();
