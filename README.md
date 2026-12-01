@@ -7,3 +7,12 @@
 =>so to compile it run "cmake --build ."<br>
 =>the main program can be run by "./VectorForge.exe"<br>
 =>the tests can be run using "./VectorForgeTests.exe"
+<h3>CLI COMMANDS</h3><br>
+=>to insert use "INSERT VID VAL1 VAL2 VAL3 ...."<br>
+=>to delete use "DELETE VID"<br>
+=>to search use "SEARCH 'metricname' k VAL1 VAL2 VAL3...."<br>
+# metricnames:<br>
+'l2' l2 distance<br>
+'cosine' cosine<br>
+'dot' dotproductdistance<br>
+=>to exit use "EXIT"<br>
