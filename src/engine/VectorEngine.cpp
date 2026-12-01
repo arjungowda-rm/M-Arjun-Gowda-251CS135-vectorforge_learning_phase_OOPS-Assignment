@@ -23,9 +23,9 @@ void vectorengine::erase(const String& id){
 
 //search
 
-std::vector<SearchResult> vectorengine::search(const Vector& query,std::size_t k,const String& metricname)const{
+std::vector<SearchResult> vectorengine::search(const Vector& query,std::size_t k,const String& metricname,ISearchObserver* observer)const{
     auto metric=distance::create(metricname);
-    return searchengine.topk(query,k,store,*metric);
+    return searchengine.topk(query,k,store,*metric,observer);
 }
 
 //recovery 

@@ -3,6 +3,8 @@
 #include "../include/stotrage/VectorStore.hpp"
 #include "../include/search/SearchEngine.hpp"
 #include "../include/distance/L2Distance.hpp"
+#include "../include/search/SearchObserver.hpp"
+#include<cmath>
 bool SearchTests::run()
 {
     bool passed = true;
@@ -19,9 +21,9 @@ bool SearchTests::run()
     //search for the top-3 and top-5 matches for the query vector {1,1} using L2Distance metric
 
     L2Distance metric;
-
-    auto top3 =search.topk({1,1},3,store,metric);
-    if(top3.size()!=3)
+    SearchTrace trace;
+    auto top3 =search.topk({1,1},3,store,metric,&trace);
+    if(top3.size()!=3 || trace.getSteps().size()!=25)
     {
         passed=false;
     }
@@ -29,8 +31,8 @@ bool SearchTests::run()
     {
         passed=false;
     }
-    auto top5=search.topk({1,1},5,store,metric);
-    if(top5.size()!=5)
+    auto top5=search.topk({1,1},5,store,metric,&trace);
+    if(top5.size()!=5 || trace.getSteps().size()!=25)
     {
         passed=false;
     }
@@ -38,5 +40,9 @@ bool SearchTests::run()
     {
         passed=false;
     }
+    // std::cout << "Visited vectors:\n";
+    // for (const auto& step : trace.getSteps()) {
+    // std::cout << step.id << " distance=" << step.distance << '\n';
+    // }
     return passed;
 }

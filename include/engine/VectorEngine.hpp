@@ -12,7 +12,7 @@
 #include "../search/SearchEngine.hpp"
 #include "../search/SearchResult.hpp"
 #include "../stotrage/VectorStore.hpp"
-
+#include "../search/SearchObserver.hpp"
 //the holy class declaration
 class vectorengine{
     private:
@@ -25,6 +25,6 @@ class vectorengine{
     vectorengine(std::size_t dimension,const String& filename);
     void insert(const String& id,const Vector& vec);
     void erase(const String& id);
-    std::vector<SearchResult>search(const Vector& query,std::size_t k,const String& matricname)const;
+    std::vector<SearchResult>search(const Vector& query,std::size_t k,const String& matricname,ISearchObserver* observer=nullptr)const;
     void recover();
 };
