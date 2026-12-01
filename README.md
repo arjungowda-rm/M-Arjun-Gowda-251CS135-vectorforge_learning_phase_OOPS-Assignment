@@ -18,3 +18,7 @@
 'dot' dotproductdistance<br>
 =>to recover from log run "RECOVER"<br>
 =>to exit use "QUIT"<br>
+<br><br><br>
+<h2>BONUS PART</h2>
+=>the bonus part as been encorporated .though the searched vectors will be stored in an object it wont be logged.<br>
+=>to test this there are commented code in the end of searchtest.cpp run the code after removing the comments to see the stored vector and their distance<br>
